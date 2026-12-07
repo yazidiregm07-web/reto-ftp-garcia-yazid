@@ -1,0 +1,32 @@
+<!-- Extracto equivalente de %windir%\System32\inetsrv\config\applicationHost.config tras el despliegue -->
+<site name="galaxia" id="3">
+  <application path="/">
+    <virtualDirectory path="/" physicalPath="C:\ftp-galaxia" />
+  </application>
+  <bindings>
+    <binding protocol="ftp" bindingInformation="*:21:" />
+  </bindings>
+  <ftpServer>
+    <security>
+      <ssl serverCertHash="(huella SHA-1 de Certificado_FTPS_Galaxia)" serverCertStoreName="My"
+           controlChannelPolicy="SslRequire" dataChannelPolicy="SslRequire" />
+      <authentication>
+        <anonymousAuthentication enabled="true" />
+        <basicAuthentication enabled="true" />
+      </authentication>
+    </security>
+    <userIsolation mode="IsolateAllDirectories" />
+    <messages bannerMessage="Estudio Creativo Galaxia - Servidor FTP corporativo. Acceso restringido y monitorizado." />
+  </ftpServer>
+</site>
+
+<location path="galaxia">
+  <system.ftpServer>
+    <security>
+      <authorization>
+        <add accessType="Allow" users="?" permissions="Read" />
+        <add accessType="Allow" users="fotografo" permissions="Read, Write" />
+      </authorization>
+    </security>
+  </system.ftpServer>
+</location>

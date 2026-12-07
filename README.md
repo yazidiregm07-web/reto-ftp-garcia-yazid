@@ -6,4 +6,4 @@ Despliegue de un servidor FTP para *Estudio Creativo Galaxia* sobre **Windows Se
 
 - [x] R1 – Repositorio público anónimo de solo lectura
 - [x] R2 – Espacio del colaborador `fotografo`
-- [ ] R3 – FTPS explícito obligatorio
+- [x] R3 – FTPS explícito obligatorio
