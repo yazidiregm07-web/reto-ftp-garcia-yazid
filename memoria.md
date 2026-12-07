@@ -100,6 +100,10 @@ La secuencia es `AUTH SSL` → `234`, conexión TLSv1.2 con el certificado `CN=s
 
 ![Figura 4](figuras/figura4_tls.png)
 
+**Figura 5 – Historial de versiones (`git log --oneline`)** en un clon del repositorio remoto hecho en `cliente-ftp`. Se ve un commit por cada sesión de la 12 a la 17.
+
+![Figura 5](figuras/figura5_git_log.png)
+
 ## 4. Bitácora de incidencias
 
 **Incidencia 1 – No se podía parar el sitio FTP anterior para liberar el puerto 21**
