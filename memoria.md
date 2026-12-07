@@ -99,3 +99,27 @@ La secuencia es `AUTH SSL` → `234`, conexión TLSv1.2 con el certificado `CN=s
 `PBSZ 0` / `PROT P` (canal de datos protegido) y listado con `226`.
 
 ![Figura 4](figuras/figura4_tls.png)
+
+## 4. Bitácora de incidencias
+
+**Incidencia 1 – No se podía parar el sitio FTP anterior para liberar el puerto 21**
+- **Síntoma:** al ejecutar `appcmd stop site ftp1` aparecía
+  `ERROR ( message:El servicio W3SVC no está disponible. Pruebe iniciando primero el servicio. )`
+  y `ftp1` seguía ocupando el puerto 21.
+- **Causa técnica:** `appcmd stop site` actúa a través de W3SVC, el servicio de publicación web, que
+  en este servidor no está instalado ni iniciado. Los sitios FTP los gestiona `ftpsvc`, así que la
+  orden no tenía efecto sobre `ftp1`.
+- **Solución:** mover `ftp1` a otro puerto y quitarle el arranque automático:
+  `appcmd set site ftp1 /ftpServer.serverAutoStart:false "/bindings:ftp/*:2121:"`. Después se creó
+  `galaxia` en `*:21` y se reinició el servicio (`Restart-Service ftpsvc`).
+
+**Incidencia 2 – El anónimo era rechazado con 534 al probar con el cliente clásico**
+- **Síntoma:** la primera directiva SSL fue *Personalizada*, con `controlChannelPolicy =
+  SslRequireCredentialsOnly`, para exigir TLS solo a las cuentas con contraseña. Con ella, al
+  conectar con `ftp` como `anonymous`, la respuesta era `534 Policy requires SSL.` y `Login failed.`
+- **Causa técnica:** IIS considera credencial cualquier `PASS` en texto plano, también el correo
+  que envía el anónimo. Por eso la directiva "solo credenciales" afectaba igual al acceso público.
+- **Solución:** aplicar la directiva estricta del enunciado ("fuerza el cifrado en el servicio"):
+  `appcmd set site galaxia /ftpServer.security.ssl.controlChannelPolicy:SslRequire
+  /ftpServer.security.ssl.dataChannelPolicy:SslRequire`, y reiniciar `ftpsvc`. Las pruebas del
+  anónimo (Figura 1) se hacen con un cliente TLS: `curl -k --ssl-reqd -u anonymous:...`.
